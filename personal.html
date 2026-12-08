@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.header, footer {
+  background-color: #7b71b7;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+ul.topnav {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: pink;
+}
+
+ul.topnav li {
+  float: left;
+}
+
+ul.topnav li a, .dropbtn {
+  display: inline-block;
+  color: red;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+ul.topnav li a:hover, .dropdown:hover .dropbtn {
+  background-color: lightblue;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: yellow;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: red;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block !important;
+  float: none !important;
+  text-align: left;
+}
+
+.dropdown-content a:hover {
+  background-color: lightgreen;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+}
+
+nav.sidebar {
+  width: 150px;
+  background: #e6e6e6;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: pink;
+}
+
+nav.sidebar li {
+  margin-bottom: 12px;
+  float: none;
+}
+
+nav.sidebar a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #003366;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main#content {
+  flex: 1;
+  padding: 20px;
+  background: #f8f8f8;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SDIHS</h1>
+  <p>Ciara Janine P. Tagnong</p>
+</div>
+
+<ul class="topnav">
+  <li><a href="#" onclick="loadContent('Home')">Home</a></li>
+  <li><a href="#">Term 1</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn">Term 2</a>
+    <div class="dropdown-content">
+      <a href="SDIHS.html">Working with Elements:</a>
+      <a href="sdihs2.html">Working with Attributes:</a>
+      <a href="Myself2.html">Working with Images:</a>
+      <a href="sdihs3.html">Borders:</a>
+      <a href="Actt.html">Links/Buttons:</a>
+      <a href="Actt.html">Links/Buttons:</a>
+      <a href="list2.html">List:</a>
+      <a href="Table2.html">Table:</a>
+      <a href="Alignment2.html">Alignment:</a>
+      <a href="Animation2.html">Animation:</a>
+      <a href="KALAKALN.html">Kalakalan:</a>
+      <a href="PersonalWeb2.html">Personal Website:</a>
+      <a href="GROUPWEB.html">Group Website:</a>
+      <a href="https://scratch.mit.edu/projects/1447371959">Scratch:</a>
+    </div>
+  </li>
+  <li><a href="ComingSoon.html">Term 3</a></li>
+  <li><a href="https://www.facebook.com/sha.shaaa2010">About</a></li>
+</ul>
+
+<div class="container">
+  <nav class="sidebar">
+    <ul>
+      <li><a onclick="loadContent('moto')">Moto</a></li>
+      <li><a onclick="loadContent('interests')">Interests</a></li>
+      <li><a onclick="loadContent('personality')">Personality</a></li>
+      <li><a onclick="loadContent('hobies')">Hobies</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+    <h2>Hello!!</h2>
+    <p>I'm Ciara!</p>
+    <p>Welcome to my personal website.</p>
+  </main>
+</div>
+
+<footer>
+  <p>&copy;Kind, Helpful, and Friendly! 10 Halcon</p>
+</footer>
+
+<script>
+  function loadContent(page) {
+    const content = document.getElementById('content');
+
+    if (page === 'moto') {
+      content.innerHTML = `<h2>Moto</h2><p>"Who am I to judge others if me, myself, walk imperfect."</p>`;
+    } 
+    else if (page === 'interests') {
+      content.innerHTML = `<h2>Interests</h2><p>Likes to draw, listen to music, and know any kinds of car brands.</p>`;
+    } 
+    else if (page === 'personality') {
+      content.innerHTML = `<h2>Personality</h2><p>Kind, Understandable, Friendly, and Trustworthy.</p>`;
+    } 
+    else if (page === 'hobies') {
+      content.innerHTML = `<h2>Hobies</h2><p>Drawing, Watching movies, and Play Badminton.</p>`;
+    } 
+    else {
+      content.innerHTML = `<h2>Hello!!</h2><p>I'm Ciara!</p><p>Welcome to my personal website.</p>`;
+    }
+  }
+</script>
+
+</body>
+</html>
