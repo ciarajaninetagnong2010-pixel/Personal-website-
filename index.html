@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.header, footer {
+  background-color: #7b71b7;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+ul.topnav {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: Pink;
+}
+
+ul.topnav li {
+  float: left;
+}
+
+ul.topnav li a, .dropbtn {
+  display: inline-block;
+  color: red;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+ul.topnav li a:hover, .dropdown:hover .dropbtn {
+  background-color: lightblue;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: Yellow;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: red;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block !important;
+  float: none !important;
+  text-align: left;
+}
+
+.dropdown-content a:hover {
+  background-color: lightgreen;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+}
+
+nav.sidebar {
+  width: 150px;
+  background: #e6e6e6;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: pink;
+}
+
+nav.sidebar li {
+  margin-bottom: 12px;
+  float: none;
+}
+
+nav.sidebar a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #003366;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main#content {
+  flex: 1;
+  padding: 20px;
+  background: #f8f8f8;
+}
+
+.card-box {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-left: 5px solid #7b71b7;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button.quiz-btn {
+  background-color: #7b71b7;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button.quiz-btn:hover {
+  background-color: #5c5396;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SDIHS</h1>
+  <p>Santo Domingo Integrated High School</p>
+</div>
+
+<ul class="topnav">
+  <li><a href="#" onclick="loadContent('Home')">Home</a></li>
+  <li><a href="#" onclick="loadContent('Guide')">Guide</a></li>
+  <li><a href="#" onclick="loadContent('Content')">Content</a></li>
+  <li><a href="#" onclick="loadContent('Information')">Information</a></li>
+  <li><a href="#" onclick="loadContent('Activities')">Activities</a></li>
+  <li><a href="#" onclick="loadContent('Assessments')">Assessments</a></li>
+  <li class="dropdown">
+    <a href="#" onclick="loadContent('Enrichment Activities')" class="dropbtn">Enrichment Activities</a>
+    <div class="dropdown-content"></div>
+  </li>
+  <li><a href="#" onclick="loadContent('About')">About</a></li>
+</ul>
+
+<div class="container">
+  <nav class="sidebar">
+    <ul>
+      <li><a onclick="loadContent('Performance Standard')">Performance Standard</a></li>
+      <li><a onclick="loadContent('Content Standard')">Content Standard</a></li>
+      <li><a onclick="loadContent('Learning Competencies')">Learning Competencies</a></li>
+      <li><a onclick="loadContent('References')">References</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+    <p>TECHNOLOGY AND LIVELIHOOD EDUCATION</p>
+    <p>ICT</p>
+    <p>Grade 9 and Grade 10</p>
+    <h2>Visual Arts</h2>
+  </main>
+</div>
+
+<footer>
+  <p>&copy;Batang Santo likas na mabait, matalino, at aktibo!- 10-Halcon</p>
+</footer>
+
+<script>
+function loadContent(page) {
+  const content = document.getElementById('content');
+
+  if (page === 'Home') {
+    content.innerHTML = `
+      <p>TECHNOLOGY AND LIVELIHOOD EDUCATION</p>
+      <p>ICT</p>
+      <p>Grade 9 and Grade 10</p>
+      <h2>Visual Arts</h2>
+    `;
+  }
+  else if (page === 'Guide') {
+    content.innerHTML = `
+      <h2>Guide</h2>
+      <p><strong>Welcome Grade 9 and 10 Learners!</strong></p>
+      <p>This SIM is designed for you who struggle and encounter difficulty in "Basics of Animation". Doing different activities / cards will enhance your knowledge and skills.</p>
+      <h3>Directions</h3>
+      <ol>
+        <li>Read each card carefully</li>
+        <li>Study the information and examples provided.</li>
+        <li>Complete all activities.</li>
+        <li>Answer the assessment honestly.</li>
+        <li>Ask your teacher for assistance when needed.</li>
+      </ol>
+      <p>Let me guide you in the process by turning the pages of this SIM.</p>
+    `;
+  }
+  else if (page === 'Content') {
+    content.innerHTML = `
+      <h2>Basics of Animation</h2>
+      <ol style="list-style-type:decimal;">
+        <li><a onclick="loadContent('12 Principles')" style="color:blue; cursor:pointer; text-decoration:underline;">12 Principles of Animation</a></li>
+        <li><a onclick="loadContent('Clean-up')" style="color:blue; cursor:pointer; text-decoration:underline;">Clean-up key drawings</a></li>
+        <li><a onclick="loadContent('In-between')" style="color:blue; cursor:pointer; text-decoration:underline;">In-between drawings</a></li>
+        <li><a onclick="loadContent('Animation breakdown')" style="color:blue; cursor:pointer; text-decoration:underline;">Animation breakdown</a></li>
+      </ol>
+    `;
+  }
+  else if (page === '12 Principles') {
+    content.innerHTML = `
+      <h2>The 12 Principles of Animation</h2>
+      <div class="card-box">
+        <ol>
+          <li><strong>Squash and Stretch:</strong> Gives a sense of weight and flexibility to objects.</li>
+          <li><strong>Anticipation:</strong> Prepares the audience for an action and makes the action look realistic.</li>
+          <li><strong>Staging:</strong> Directs the audience's attention to what is most important in a scene.</li>
+          <li><strong>Straight Ahead Action and Pose to Pose:</strong> Two different approaches to drawing animation—drawing frame-by-frame or drawing key poses first.</li>
+          <li><strong>Follow Through and Overlapping Action:</strong> The way parts of the body or clothing continue to move after the character has stopped.</li>
+          <li><strong>Slow In and Slow Out:</strong> Spacing actions to make the movement smoother at the start and end.</li>
+          <li><strong>Arcs:</strong> Natural actions tend to follow an arched trajectory.</li>
+          <li><strong>Secondary Action:</strong> Adds more dimension to the main action.</li>
+          <li><strong>Timing:</strong> The number of drawings or frames for a given action, which translates to the speed of movement.</li>
+          <li><strong>Exaggeration:</strong> Pushing deformations or actions further to make them more dynamic.</li>
+          <li><strong>Solid Drawing:</strong> Creating the illusion of three-dimensional space and volume.</li>
+          <li><strong>Appeal:</strong> Giving characters charm, a magnetic look, and easy-to-read designs.</li>
+        </ol>
+      </div>
+    `;
+  }
+  else if (page === 'Clean-up') {
+    content.innerHTML = `
+      <h2>Clean-up Key Drawings</h2>
+      <div class="card-box">
+        <p><strong>Clean-up drawing</strong> is the process of taking rough animation sketches and tracing over them to create final, neat, and consistent lines ready for coloring, in-betweening, and filming.</p>
+      </div>
+    `;
+  }
+  else if (page === 'In-between') {
+    content.innerHTML = `
+      <h2>In-between Drawings</h2>
+      <div class="card-box">
+        <p><strong>In-between drawings (Tweening)</strong> refer to the drawings created in the spaces between keyframes. They help bridge the movement smoothly from one pose to another.</p>
+      </div>
+    `;
+  }
+  else if (page === 'Animation breakdown') {
+    content.innerHTML = `
+      <h2>Animation Breakdown</h2>
+      <div class="card-box">
+        <p><strong>Animation breakdown</strong> is the drawing or pose placed halfway between two keyframes that guides how the character or object transitions and moves from one position to the next.</p>
+      </div>
+    `;
+  }
+  else if (page === 'Information') {
+    content.innerHTML = `
+      <h2>Information: Basics of Animation</h2>
+      <div class="card-box">
+        <h3>What is Basics of Animation?</h3>
+        <p><strong>Basics of Animation</strong> refers to the foundational principles, core techniques, and fundamental stages such as keyframes, clean-ups, and in-betweens that serve as the starting point for building smooth moving images and understanding how visual motion is created from scratch.</p>
+      </div>
+      <div class="card-box">
+        <h3>Key Concepts in Basics of Animation</h3>
+        <ul>
+          <li><strong>Keyframes (Key Drawings):</strong> The main drawings that define the starting and ending points of any smooth transition or action.</li>
+          <li><strong>In-Betweening (Tweening):</strong> The process of generating intermediate frames between two keyframes to give the appearance that the first image evolves smoothly into the second image.</li>
+          <li><strong>Clean-Up Drawing:</strong> Tracing over rough animation sketches to create final, neat, and consistent lines ready for coloring and filming.</li>
+          <li><strong>Animation Breakdown:</strong> The drawing placed halfway between two keyframes that shows how the character or object moves from one pose to the next.</li>
+        </ul>
+      </div>
+    `;
+  }
+  else if (page === 'Activities') {
+    content.innerHTML = `
+      <h2>Activities: Basics of Animation</h2>
+      <p>Read each situation carefully and choose the correct answer.</p>
+      <div class="card-box">
+        <p><strong>1. Maria wants to make a flipbook of a bouncing ball. She draws the ball at the top on page 1, and squashed on the ground on page 10. What do you call the drawings she needs to make on pages 2 to 9 to make the motion smooth?</strong></p>
+        <input type="radio" name="act1" value="a"> Clean-Up Drawings<br>
+        <input type="radio" name="act1" value="b"> In-Between Drawings (Tweening)<br>
+        <input type="radio" name="act1" value="c"> Storyboard<br><br>
+
+        <p><strong>2. Juan finished his rough pencil sketches of a smiling face, but they look messy. He gets a clean sheet of paper and traces the final, neat lines using a black pen. What stage of animation is Juan doing?</strong></p>
+        <input type="radio" name="act2" value="a"> Clean-Up Drawing<br>
+        <input type="radio" name="act2" value="b"> Keyframing<br>
+        <input type="radio" name="act2" value="c"> Flipping<br><br>
+
+        <p><strong>3. How many static images or frames per second are usually played so our eyes see smooth motion in standard animation?</strong></p>
+        <input type="radio" name="act3" value="a"> 5 frames per second<br>
+        <input type="radio" name="act3" value="b"> 10 frames per second<br>
+        <input type="radio" name="act3" value="c"> 24 frames per second<br><br>
+
+        <button class="quiz-btn" onclick="checkActivity()">Submit Answers</button>
+        <p id="activityResult" style="font-weight:bold; color:#003366; margin-top:10px;"></p>
+      </div>
+    `;
+  }
+  else if (page === 'Assessments') {
+    content.innerHTML = `
+      <h2>Assessment: Basics of Animation</h2>
+      <p>Read each question carefully and choose the best answer.</p>
+      <div class="card-box">
+        <p><strong>1. What is the main purpose of "In-Betweening" in animation?</strong></p>
+        <input type="radio" name="q1" value="a"> To color the background<br>
+        <input type="radio" name="q1" value="b"> To create smooth motion between two keyframes<br>
+        <input type="radio" name="q1" value="c"> To erase rough pencil lines<br><br>
+
+        <p><strong>2. Which process involves tracing rough animation sketches into neat, final lines?</strong></p>
+        <input type="radio" name="q2" value="a"> Clean-up drawing<br>
+        <input type="radio" name="q2" value="b"> Storyboarding<br>
+        <input type="radio" name="q2" value="c"> Breakdown<br><br>
+
+        <p><strong>3. What are the main drawings that show the start and end of an action?</strong></p>
+        <input type="radio" name="q3" value="a"> Frames per second<br>
+        <input type="radio" name="q3" value="b"> Keyframes<br>
+        <input type="radio" name="q3" value="c"> Flipbooks<br><br>
+
+        <button class="quiz-btn" onclick="checkQuiz()">Submit Answers</button>
+        <p id="quizResult" style="font-weight:bold; color:#003366; margin-top:10px;"></p>
+      </div>
+    `;
+  }
+  else if (page === 'Enrichment Activities') {
+    content.innerHTML = `
+      <h2>Enrichment Activities: True or False</h2>
+      <p>Read each statement carefully and choose True or False.</p>
+      <div class="card-box">
+        <p><strong>1. Animation creates the illusion of movement by displaying a rapid sequence of static images or frames.</strong></p>
+        <input type="radio" name="enr1" value="true"> TRUE<br>
+        <input type="radio" name="enr1" value="false"> FALSE<br><br>
+
+        <p><strong>2. Keyframes are the main drawings that show the start and end points of a motion.</strong></p>
+        <input type="radio" name="enr2" value="true"> TRUE<br>
+        <input type="radio" name="enr2" value="false"> FALSE<br><br>
+
+        <p><strong>3. Clean-up drawing means leaving rough, messy pencil sketches without making them neat.</strong></p>
+        <input type="radio" name="enr3" value="true"> TRUE<br>
+        <input type="radio" name="enr3" value="false"> FALSE<br><br>
+
+        <button class="quiz-btn" onclick="checkEnrichment()">Submit Answers</button>
+        <p id="enrichmentResult" style="font-weight:bold; color:#003366; margin-top:10px;"></p>
+      </div>
+    `;
+  }
+  else if (page === 'Performance Standard') {
+    content.innerHTML = `<h2>Performance Standard</h2><p>The learners apply the design principles and drawing techniques to draw a human face through simple drawings-based animation</p>`;
+  }
+  else if (page === 'Content Standard') {
+    content.innerHTML = `<h2>Content Standard</h2><p>Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings</p>`;
+  }
+  else if (page === 'Learning Competencies') {
+    content.innerHTML = `<h2>Learning Competencies</h2><p>Discuss basics of animation, cleaned-up, and in-between simple drawings</p>`;
+  }
+  else if (page === 'References') {
+    content.innerHTML = `
+      <h2>References</h2>
+      <div class="card-box">
+        <h3>Related Learning References</h3>
+        <ul>
+          <li><strong>The Illusion of Life: Disney Animation</strong> by Frank Thomas and Ollie Johnston (Focus on the 12 Principles of Animation).</li>
+          <li><strong>Timing for Animation</strong> by Harold Whitaker and John Halas (Guide on In-betweens and Breakdowns).</li>
+          <li><strong>K to 12 TLE Curriculum Guide in Information and Communications Technology - Visual Arts (Grade 9-10).</strong></li>
+        </ul>
+      </div>
+    `;
+  }
+  else if (page === 'About') {
+    content.innerHTML = `
+      <h2>About: Our Members</h2>
+      <p>I-click ang Pangalan Para Pumunta sa Facebook Account:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/sha.shaaa2010" target="_blank">Ciara Janine P. Tagnong</a></li>
+        <li><a href="https://www.facebook.com/share/1C9WnWLhsQ/" target="_blank">Aprilyn Godinez</a></li>
+        <li><a href="https://www.facebook.com/share/1FGXzjuLqk/" target="_blank">Micah Nicole Astorga</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61590501551778" target="_blank">Kate Desepeda</a></li>
+      </ul>
+    `;
+  }
+}
+
+function checkActivity() {
+  let score = 0;
+  const act1 = document.querySelector('input[name="act1"]:checked');
+  const act2 = document.querySelector('input[name="act2"]:checked');
+  const act3 = document.querySelector('input[name="act3"]:checked');
+
+  if (act1 && act1.value === 'b') score++;
+  if (act2 && act2.value === 'a') score++;
+  if (act3 && act3.value === 'c') score++;
+
+  const result = document.getElementById('activityResult');
+  result.innerHTML = "Your Activity Score: " + score + " / 3";
+}
+
+function checkQuiz() {
+  let score = 0;
+  const q1 = document.querySelector('input[name="q1"]:checked');
+  const q2 = document.querySelector('input[name="q2"]:checked');
+  const q3 = document.querySelector('input[name="q3"]:checked');
+
+  if (q1 && q1.value === 'b') score++;
+  if (q2 && q2.value === 'a') score++;
+  if (q3 && q3.value === 'b') score++;
+
+  const result = document.getElementById('quizResult');
+  result.innerHTML = "Your Score: " + score + " / 3";
+}
+
+function checkEnrichment() {
+  let score = 0;
+  const enr1 = document.querySelector('input[name="enr1"]:checked');
+  const enr2 = document.querySelector('input[name="enr2"]:checked');
+  const enr3 = document.querySelector('input[name="enr3"]:checked');
+
+  if (enr1 && enr1.value === 'true') score++;
+  if (enr2 && enr2.value === 'true') score++;
+  if (enr3 && enr3.value === 'false') score++;
+
+  const result = document.getElementById('enrichmentResult');
+  result.innerHTML = "Your Enrichment Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>
